@@ -21,7 +21,20 @@ FORECAST = (
 )
 
 
+def check_gate(text: str) -> None:
+    """Fail loudly if the forecast text violates the entry gate:
+    1-280 chars, valid UTF-8, single line, non-blank."""
+    if not text.strip():
+        raise ValueError("forecast text is blank")
+    if not 1 <= len(text) <= 280:
+        raise ValueError(f"forecast text is {len(text)} chars, must be 1-280")
+    if "\n" in text or "\r" in text:
+        raise ValueError("forecast text must be a single line")
+    text.encode("utf-8")  # raises UnicodeEncodeError if not valid UTF-8
+
+
 def main() -> None:
+    check_gate(FORECAST)
     os.makedirs("/output", exist_ok=True)
     path = "/output/entry.txt"
     with open(path, "w", encoding="utf-8", newline="\n") as handle:
