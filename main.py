@@ -1,0 +1,34 @@
+"""Bitcoin price forecast entry for make.fun's
+"Bitcoin Prediction Price Tomorrow" bounty.
+
+Writes one short forecast text to /output/entry.txt: a specific Bitcoin
+price in USD for the close of Sunday 6 December 2026, plus the reasoning
+behind that number.
+
+The forecast is fixed and deterministic: no network, no clock, no
+randomness. Running this program twice produces byte-identical output.
+"""
+
+import os
+import stat
+
+FORECAST = (
+    "Bitcoin closes Sunday 6 December at $55,200. "
+    "Today's -12% flush to $50,855 was quantum-warning panic, "
+    "not a solvency break; panic lows retrace half the drop, "
+    "and half of $59,568-$50,855 is $55,200. "
+    "Wrong if BTC closes below $52,000 \u2014 then $48,000 opens."
+)
+
+
+def main() -> None:
+    os.makedirs("/output", exist_ok=True)
+    path = "/output/entry.txt"
+    with open(path, "w", encoding="utf-8", newline="\n") as handle:
+        handle.write(FORECAST)
+    # 0644 on the file only. Never chmod /output itself: the grader owns it.
+    os.chmod(path, stat.S_IRUSR | stat.S_IWUSR | stat.S_IRGRP | stat.S_IROTH)
+
+
+if __name__ == "__main__":
+    main()
