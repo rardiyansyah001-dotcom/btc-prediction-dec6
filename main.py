@@ -7,6 +7,10 @@ behind that number.
 
 The forecast is fixed and deterministic: no network, no clock, no
 randomness. Running this program twice produces byte-identical output.
+
+Revision v2 (2026-12-04): forecast revised from $55,200 to $53,000 —
+the first bounce failed at $52,800, $54,500–$56,000 is resistance,
+support held at $51,000, RSI 17 oversold.
 """
 
 import os
