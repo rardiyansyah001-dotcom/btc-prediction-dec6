@@ -13,11 +13,11 @@ import os
 import stat
 
 FORECAST = (
-    "Bitcoin closes Sunday 6 December at $55,200. "
-    "Today's -12% flush to $50,855 was quantum-warning panic, "
-    "not a solvency break; panic lows retrace half the drop, "
-    "and half of $59,568-$50,855 is $55,200. "
-    "Wrong if BTC closes below $52,000 \u2014 then $48,000 opens."
+    "Bitcoin closes Sunday 6 December at $53,000. "
+    "The flush held $51,000 support and RSI 17 is oversold, "
+    "so a relief bounce comes \u2014 but the bounce failed at $52,800 "
+    "and $54,500\u2013$56,000 is resistance, capping it at $53,000. "
+    "Wrong if BTC closes below $50,000 \u2014 then $47,000 opens."
 )
 
 
